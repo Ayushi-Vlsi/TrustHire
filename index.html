@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d1d">
+  <title>TrustHire — Safer Opportunities</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>Trust<span class="brand-accent">Hire</span><small>OPPORTUNITY INTELLIGENCE</small></span></a>
+    <div class="topbar-right"><span class="live-dot"></span><span>Protection workspace</span><div class="avatar">TH</div></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-view="analyze"><span>⌕</span> Analyze opportunity</button>
+      <button class="nav-link" data-view="company"><span>◈</span> Company verification</button>
+      <button class="nav-link" data-view="offer"><span>▤</span> Offer letter analyzer</button>
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label">YOUR ACTIVITY</div>
+      <button class="nav-link" data-view="history"><span>◷</span> Analysis history</button>
+      <button class="nav-link" data-view="saved"><span>☆</span> Saved analyses</button>
+      <button class="nav-link" data-view="report"><span>⚑</span> Report a scam</button>
+      <div class="sidebar-bottom"><div class="shield-mini">✦</div><strong>Stay one step ahead.</strong><p>Check every opportunity before you trust it.</p></div>
+    </aside>
+
+    <main class="main-content">
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><div class="eyebrow">YOUR SAFETY, AT A GLANCE</div><h1>Welcome to <span>TrustHire.</span></h1><p>Make informed career decisions with opportunity risk intelligence.</p></div><button class="primary-btn" data-go="analyze">＋ Analyze opportunity</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total analyses</span><span class="stat-icon violet">⌕</span></div><strong id="stat-total">0</strong><small>Opportunities reviewed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>High-risk detected</span><span class="stat-icon red">⚠</span></div><strong id="stat-high">0</strong><small>Needs extra caution</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Saved analyses</span><span class="stat-icon gold">☆</span></div><strong id="stat-saved">0</strong><small>Bookmarked for later</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Scam reports</span><span class="stat-icon blue">⚑</span></div><strong id="stat-reports">0</strong><small>Reports submitted locally</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel welcome-panel"><div class="panel-kicker">TRUSTHIRE INTELLIGENCE</div><h2>Don't just find an opportunity.<br><span>Know what you're getting into.</span></h2><p>Screen job descriptions, review company details, and inspect offer letters for common warning signs.</p><button class="text-btn" data-go="analyze">Start your first check <span>→</span></button><div class="orb orb-a"></div><div class="orb orb-b"></div></article>
+          <article class="panel quick-panel"><div class="panel-title"><div><h3>Quick actions</h3><p>Choose what you'd like to check.</p></div><span class="panel-symbol">✦</span></div><button class="quick-action" data-go="analyze"><span class="quick-icon">⌕</span><span><b>Analyze a job</b><small>Scan a job or internship listing</small></span><i>→</i></button><button class="quick-action" data-go="company"><span class="quick-icon">◈</span><span><b>Check a company</b><small>Review domain and recruiter details</small></span><i>→</i></button><button class="quick-action" data-go="offer"><span class="quick-icon">▤</span><span><b>Review an offer letter</b><small>Find concerning clauses in a document</small></span><i>→</i></button></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-title"><div><h3>Recent analyses</h3><p>Your latest opportunity checks.</p></div><button class="subtle-btn" data-go="history">View history →</button></div><div id="overview-recent" class="table-wrap"><div class="empty-state">No analyses yet. Your recent checks will appear here.</div></div></article>
+        <p class="footnote">TrustHire provides preliminary screening signals, not a guarantee that an employer or opportunity is genuine or fraudulent.</p>
+      </section>
+
+      <section class="view" id="view-analyze">
+        <div class="page-heading"><div><div class="eyebrow">OPPORTUNITY SCREENING</div><h1>Analyze an <span>opportunity.</span></h1><p>Paste the details exactly as you received them. More context helps identify warning patterns.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel">
+            <div class="panel-title"><div><h3>Opportunity details</h3><p>Fields marked with * are required.</p></div><span class="panel-symbol">⌕</span></div>
+            <form id="analyze-form">
+              <label>Opportunity title <span class="muted">(optional)</span><input id="job-title" name="title" placeholder="e.g. Frontend Developer Intern"></label>
+              <label>Company name <span class="muted">(optional)</span><input id="job-company" name="company" placeholder="e.g. Example Technologies"></label>
+              <label>Job / internship description <em>*</em><textarea id="job-description" name="description" rows="9" required minlength="20" placeholder="Paste the complete job or internship description here..."></textarea><small class="field-hint">Include salary, eligibility, application process, contact details and any payment requests.</small></label>
+              <button class="primary-btn full-btn" id="analyze-submit" type="submit">✦ Analyze opportunity</button>
+            </form>
+          </article>
+          <aside class="panel side-info"><div class="side-info-icon">✧</div><h3>What TrustHire checks</h3><ul class="check-list"><li>Requests for registration or training fees</li><li>Unrealistic salary and guaranteed-job claims</li><li>Requests for OTPs, passwords or bank details</li><li>Pressure tactics and unusual recruitment channels</li><li>Signals that deserve independent verification</li></ul><div class="note-box">A low score does not certify a job as safe. Always verify the employer through contact details you find independently.</div></aside>
+        </div>
+        <div id="analysis-result" class="panel result-panel hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="view" id="view-company">
+        <div class="page-heading"><div><div class="eyebrow">EMPLOYER DUE DILIGENCE</div><h1>Company <span>verification.</span></h1><p>Check consistency between the company website and recruiter contact details.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel"><div class="panel-title"><div><h3>Company details</h3><p>Enter the details provided by the recruiter.</p></div><span class="panel-symbol">◈</span></div>
+            <form id="company-form">
+              <label>Company name <em>*</em><input id="company-name" required placeholder="Company or organization name"></label>
+              <label>Company website <span class="muted">(optional)</span><input id="company-website" placeholder="https://company.com"></label>
+              <label>Recruiter email <span class="muted">(optional)</span><input id="company-email" type="email" placeholder="recruiter@company.com"></label>
+              <label>Recruiter name <span class="muted">(optional)</span><input id="recruiter-name" placeholder="Name shown in the message"></label>
+              <button class="primary-btn full-btn" type="submit">Check company details</button>
+            </form>
+          </article>
+          <aside class="panel side-info"><div class="side-info-icon">◎</div><h3>What this check means</h3><p class="muted-copy">TrustHire compares the details you enter. It checks HTTPS usage, public email providers, and whether the email and website domains match.</p><div class="note-box">This is not a live company-registry, domain-ownership, or employee-background lookup. A matching domain can still be misused.</div></aside>
+        </div>
+        <div id="company-result" class="panel result-panel hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="view" id="view-offer">
+        <div class="page-heading"><div><div class="eyebrow">DOCUMENT SCREENING</div><h1>Offer letter <span>analyzer.</span></h1><p>Upload a text-based offer letter to scan for common warning clauses.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel"><div class="panel-title"><div><h3>Upload offer letter</h3><p>Supported formats: PDF, DOCX, TXT · Maximum 5 MB</p></div><span class="panel-symbol">▤</span></div>
+            <form id="offer-form"><label class="upload-box" for="offer-file"><span class="upload-icon">↑</span><b>Choose a document</b><small id="file-name">Select or browse a PDF, DOCX or TXT file</small><input id="offer-file" type="file" accept=".pdf,.docx,.txt" required></label><button class="primary-btn full-btn" type="submit">Scan offer letter</button></form>
+          </article>
+          <aside class="panel side-info"><div class="side-info-icon">⌑</div><h3>Clauses we look for</h3><ul class="check-list"><li>Joining, processing or training fee demands</li><li>Requests for passwords, OTPs or bank credentials</li><li>Unusual bonds, penalties or repayment wording</li><li>Pressure to sign or accept immediately</li><li>Requests to surrender original documents</li></ul><div class="note-box">Scanned-image PDFs may not contain extractable text. This tool does not provide legal advice.</div></aside>
+        </div>
+        <div id="offer-result" class="panel result-panel hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h1>Analysis <span>history.</span></h1><p>Review the opportunities you've checked.</p></div></div>
+        <article class="panel recent-panel"><div id="history-list" class="table-wrap"><div class="empty-state">Loading history…</div></div></article>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="page-heading"><div><div class="eyebrow">BOOKMARKS</div><h1>Saved <span>analyses.</span></h1><p>Keep important opportunity checks close at hand.</p></div></div>
+        <article class="panel recent-panel"><div id="saved-list" class="table-wrap"><div class="empty-state">Loading saved analyses…</div></div></article>
+      </section>
+
+      <section class="view" id="view-report">
+        <div class="page-heading"><div><div class="eyebrow">COMMUNITY SAFETY</div><h1>Report a <span>scam.</span></h1><p>Record suspicious recruitment activity for your own project review.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel"><div class="panel-title"><div><h3>Scam report details</h3><p>Describe what happened. Avoid sharing private identity documents.</p></div><span class="panel-symbol">⚑</span></div>
+            <form id="report-form">
+              <label>Company or recruiter name <input id="report-company" placeholder="Name, if known"></label>
+              <label>Contact information <input id="report-contact" placeholder="Website, email or phone (optional)"></label>
+              <label>What happened? <em>*</em><textarea id="report-details" rows="7" minlength="20" required placeholder="Describe the suspicious message, payment request or recruitment activity..."></textarea></label>
+              <button class="primary-btn full-btn" type="submit">Submit report</button>
+            </form>
+          </article>
+          <aside class="panel side-info"><div class="side-info-icon">⚑</div><h3>Report responsibly</h3><p class="muted-copy">Reports are stored locally in this demo application's SQLite database. They are not published or sent to authorities.</p><div class="note-box">Only submit information you are comfortable storing in this local project. Do not include passwords, OTPs, or full identity numbers.</div></aside>
+        </div>
+        <div id="report-result" class="panel result-panel hidden" aria-live="polite"></div>
+      </section>
+      <footer class="app-footer">© 2026 TrustHire <span>•</span> Safer opportunities, smarter decisions.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
